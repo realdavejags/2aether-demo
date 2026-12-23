@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2Aether QA Intelligence Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .score {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>2Aether QA Intelligence Dashboard</h1>
+
+<button onclick="loadData()">Refresh Intelligence</button>
+
+<div class="card">
+    <h2>Test Suite Health</h2>
+    <div id="health"></div>
+</div>
+
+<div class="card">
+    <h2>Build Stability</h2>
+    <div id="stability"></div>
+</div>
+
+<div class="card">
+    <h2>Total Events</h2>
+    <div id="events"></div>
+</div>
+
+<script>
+
+async function loadData() {
+
+    const health = await fetch("http://127.0.0.1:8000/intelligence/test-suite-health")
+    const healthData = await health.json()
+
+    document.getElementById("health").innerHTML =
+        `<div class="score">${healthData.data.health_score}</div>
+         Status: ${healthData.data.status}`
+
+
+    const stability = await fetch("http://127.0.0.1:8000/intelligence/build-stability")
+    const stabilityData = await stability.json()
+
+    document.getElementById("stability").innerHTML =
+        `<div class="score">${stabilityData.data.stability_score}</div>
+         Status: ${stabilityData.data.status}`
+
+
+    const events = await fetch("http://127.0.0.1:8000/events")
+    const eventData = await events.json()
+
+    document.getElementById("events").innerHTML =
+        `<div class="score">${eventData.total_events}</div>
+         Events Recorded`
+
+}
+
+loadData()
+
+</script>
+
+</body>
+</html>
