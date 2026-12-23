@@ -11,7 +11,7 @@ function IssuePage() {
   // 🔥 Fetch single issue
   const loadIssue = async () => {
     try {
-      const res = await fetch(`http://localhost:8000/issues/${id}`);
+      const res = await fetch(`${import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://127.0.0.1:8000" : "")}/issues/${id}`);
       const data = await res.json();
 
       setIssue(data);
@@ -29,7 +29,7 @@ function IssuePage() {
   // 🔥 Mark as resolved
   const handleResolve = async () => {
     try {
-      await fetch(`http://localhost:8000/issues/${id}/resolve`, {
+      await fetch(`${import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://127.0.0.1:8000" : "")}/issues/${id}/resolve`, {
         method: "PATCH",
       });
 
