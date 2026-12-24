@@ -63,6 +63,7 @@ function App() {
   useEffect(() => { fetchAllData(); }, [fetchAllData]);
 
   const handleRunAnalysis = async () => {
+    try { window.localStorage.setItem("aether_first_scan_done", "1"); } catch { /* private mode */ }
     try {
       const res = await fetch(`${API}/intelligence/analyze`);
       const data = await res.json();
@@ -97,7 +98,7 @@ function App() {
         </header>
         <div className="canvas">
           <Routes>
-            <Route path="/" element={<DashboardPage qaData={qaData} />} />
+            <Route path="/" element={<DashboardPage qaData={qaData} onRunAnalysis={handleRunAnalysis} />} />
             <Route path="/events" element={<EventsPage qaData={qaData} onRefresh={fetchAllData} showToast={showToast} />} />
             <Route path="/bug-reports" element={<BugReportsPage bugReports={bugReports} onNew={() => setShowBugModal(true)} />} />
             <Route path="/health" element={<HealthScoresPage qaData={qaData} />} />

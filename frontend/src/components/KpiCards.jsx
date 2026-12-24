@@ -18,10 +18,10 @@ function Kpi({ label, value, trend }) {
 export default function KpiCards({ systemHealth, stability, liveIssues, totalEvents, trendDirection }) {
   return (
     <div className="kpi-row">
-      <Kpi label="System Health" value={systemHealth} trend={systemHealth >= 90 ? "up" : "warn"} />
-      <Kpi label="Build Stability" value={stability} trend={stability >= 90 ? "up" : "warn"} />
-      <Kpi label="Live Issues" value={liveIssues} trend={liveIssues > 0 ? "warn" : "up"} />
-      <Kpi label="Events" value={totalEvents} trend={trendDirection === "worsening" ? "warn" : "flat"} />
+      <Kpi label="System Health" value={systemHealth} trend={systemHealth === null || systemHealth === undefined ? null : (systemHealth >= 90 ? "up" : "warn")} />
+      <Kpi label="Build Stability" value={stability} trend={stability === null || stability === undefined ? null : (stability >= 90 ? "up" : "warn")} />
+      <Kpi label="Live Issues" value={liveIssues} trend={liveIssues === null || liveIssues === undefined ? null : (liveIssues > 0 ? "warn" : "up")} />
+      <Kpi label="Events" value={totalEvents} trend={totalEvents > 0 ? (trendDirection === "worsening" ? "warn" : "flat") : null} />
     </div>
   );
 }
