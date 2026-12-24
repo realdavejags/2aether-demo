@@ -82,7 +82,7 @@ function DashboardPage({ qaData, onRunAnalysis }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "2aether-failures.csv";
+    a.download = "2Aether-failures.csv";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -100,9 +100,9 @@ function DashboardPage({ qaData, onRunAnalysis }) {
           <circle cx="10.5" cy="10.5" r="6.5" stroke="#0d9488" strokeWidth="2.2" />
           <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#0d9488" strokeWidth="2.2" strokeLinecap="round" />
         </svg>
-        <h2 style={{ fontSize: 26, fontWeight: 800, color: "#0f172a", marginBottom: 10 }}>Welcome to 2aether</h2>
+        <h2 style={{ fontSize: 26, fontWeight: 800, color: "#0f172a", marginBottom: 10 }}>Welcome to 2Aether</h2>
         <p style={{ maxWidth: 560, margin: "0 auto 8px", color: "#475569", fontSize: 15, lineHeight: 1.6 }}>
-          This dashboard fills up after your first scan. 2aether watches your test runs, flags failing tests,
+          This dashboard fills up after your first scan. 2Aether watches your test runs, flags failing tests,
           and grades your suite health, all on your machine.
         </p>
         <p className="card-note" style={{ marginBottom: 22 }}>Nothing has been scanned here yet, so there is nothing to show. That is normal on a fresh install.</p>
@@ -140,7 +140,7 @@ function DashboardPage({ qaData, onRunAnalysis }) {
           <button className="btn btn-primary" onClick={runScan}>Run Analysis</button>
           <Link className="btn btn-outline" to="/projects">Add a project</Link>
         </div>
-        <p className="card-note">This canvas stays blank until your first scan. Everything 2aether shows comes from runs on this machine.</p>
+        <p className="card-note">This canvas stays blank until your first scan. Everything 2Aether shows comes from runs on this machine.</p>
       </>
     );
   }

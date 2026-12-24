@@ -1,7 +1,7 @@
 function SettingsPage({ qaData }) {
   return (
     <div className="card canvas-narrow" style={{ maxWidth: 640 }}>
-      <h3 className="card-title">About 2aether</h3>
+      <h3 className="card-title">About 2Aether</h3>
       <table className="table">
         <tbody>
           <tr><td>Version</td><td>2.0 (redesigned UI)</td></tr>

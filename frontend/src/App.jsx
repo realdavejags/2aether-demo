@@ -93,7 +93,7 @@ function App() {
       <div className={`main ${menuOpen ? "shifted" : ""}`}>
         <header className="topbar">
           <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu"><IconHamburger /></button>
-          <h1 className="topbar-title">2aether</h1>
+          <h1 className="topbar-title">2Aether</h1>
           <button className="btn btn-primary" onClick={handleRunAnalysis}>Run Analysis</button>
           <button className="btn btn-outline" onClick={() => setShowBugModal(true)}>Submit Bug Report</button>
         </header>

@@ -5,7 +5,7 @@ const STORAGE_KEY = "aether_projects";
 
 const SEED = [
   { id: "p-storefront", name: "Storefront API", method: "pointer", source: "/home/you/storefront-api", lastScan: "Today, 5:41 PM", health: 96, runs: 412 },
-  { id: "p-mobile", name: "Mobile Checkout App", method: "push", source: "Test runner posts results to 2aether", lastScan: "Today, 4:12 PM", health: 88, runs: 173 },
+  { id: "p-mobile", name: "Mobile Checkout App", method: "push", source: "Test runner posts results to 2Aether", lastScan: "Today, 4:12 PM", health: 88, runs: 173 },
 ];
 
 function loadProjects() {
@@ -44,7 +44,7 @@ function ProjectsPage({ showToast }) {
       id: `p-${Date.now()}`,
       name: form.name.trim(),
       method: form.method,
-      source: form.method === "pointer" ? (form.source.trim() || "Folder or URL not set yet") : "Test runner posts results to 2aether",
+      source: form.method === "pointer" ? (form.source.trim() || "Folder or URL not set yet") : "Test runner posts results to 2Aether",
       lastScan: "Never",
       health: null,
       runs: 0,
@@ -59,8 +59,8 @@ function ProjectsPage({ showToast }) {
     <>
       <h1 className="page-title">Projects</h1>
       <p className="card-note" style={{ maxWidth: 720, marginBottom: 16 }}>
-        Each project is a program you are testing. You keep 2aether running and link the program to it:
-        point 2aether at a folder or URL, or let your test runner push results in.
+        Each project is a program you are testing. You keep 2Aether running and link the program to it:
+        point 2Aether at a folder or URL, or let your test runner push results in.
         Nothing is installed inside the program you are testing, and everything stays on this machine.
       </p>
 
@@ -102,7 +102,7 @@ function ProjectsPage({ showToast }) {
               />
             </div>
             <div className="field">
-              <label>How does 2aether connect to it?</label>
+              <label>How does 2Aether connect to it?</label>
               <div className="radio-row">
                 <label className="radio-opt">
                   <input
@@ -114,7 +114,7 @@ function ProjectsPage({ showToast }) {
                   <span>
                     <strong>Point at it</strong>
                     <br />
-                    <small>Give 2aether the folder or URL of the program you are testing.</small>
+                    <small>Give 2Aether the folder or URL of the program you are testing.</small>
                   </span>
                 </label>
                 <label className="radio-opt">
@@ -127,7 +127,7 @@ function ProjectsPage({ showToast }) {
                   <span>
                     <strong>Push results in</strong>
                     <br />
-                    <small>Your test runner sends its results to 2aether&apos;s local endpoint.</small>
+                    <small>Your test runner sends its results to 2Aether&apos;s local endpoint.</small>
                   </span>
                 </label>
               </div>

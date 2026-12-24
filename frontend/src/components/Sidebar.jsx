@@ -15,7 +15,7 @@ function Sidebar({ open, onClose, onRunAnalysis }) {
   return (
     <aside className={`sidebar ${open ? "open" : ""}`}>
       <div className="sidebar-head">
-        <span className="sidebar-title">2aether</span>
+        <span className="sidebar-title">2Aether</span>
         <button className="sidebar-close" onClick={onClose} aria-label="Close menu"><IconX /></button>
       </div>
       <nav>
