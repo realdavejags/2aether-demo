@@ -1,201 +1,117 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Routes, Route } from "react-router-dom";
 
-import HealthPanel from "./components/HealthPanel";
-import StabilityPanel from "./components/StabilityPanel";
-import IntelligencePanel from "./components/IntelligencePanel";
-import EventsPanel from "./components/EventsPanel";
+import Sidebar from "./components/Sidebar.jsx";
+import AnalysisModal from "./components/AnalysisModal.jsx";
+import BugReportModal from "./components/BugReportModal.jsx";
+import { IconHamburger } from "./components/Icons.jsx";
 
-import IssuePage from "./pages/IssuePage";
+import DashboardPage from "./pages/DashboardPage.jsx";
+import EventsPage from "./pages/EventsPage.jsx";
+import BugReportsPage from "./pages/BugReportsPage.jsx";
+import HealthScoresPage from "./pages/HealthScoresPage.jsx";
+import AlertsPage from "./pages/AlertsPage.jsx";
+import SettingsPage from "./pages/SettingsPage.jsx";
+import IssuePage from "./pages/IssuePage.jsx";
 
 const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://127.0.0.1:8000" : "");
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(true);
   const [qaData, setQaData] = useState({
-    health: null,
-    stability: null,
-    intelligence: null,
-    events: null,
-    loading: true,
-    lastUpdated: null,
+    health: null, stability: null, overview: null, events: null, analysis: null,
+    loading: true, lastUpdated: null,
   });
+  const [showAnalysis, setShowAnalysis] = useState(false);
+  const [analysisReport, setAnalysisReport] = useState(null);
+  const [showBugModal, setShowBugModal] = useState(false);
+  const [bugReports, setBugReports] = useState([]);
+  const [toast, setToast] = useState(null);
 
-  const [report, setReport] = useState(null);
-  const [showModal, setShowModal] = useState(false);
+  const showToast = useCallback((msg) => {
+    setToast(msg);
+    window.clearTimeout(showToast._t);
+    showToast._t = window.setTimeout(() => setToast(null), 2600);
+  }, []);
 
-  // 🔥 RUN ANALYSIS (FIXED)
-  const handleRunAnalysis = async () => {
+  const fetchAllData = useCallback(async () => {
     try {
-      const res = await fetch(`${API}/intelligence/analyze`);
-      const data = await res.json();
-
-      setReport(data); // ✅ FIXED
-      setShowModal(true);
-
-      fetchAllData();
-    } catch (err) {
-      console.error("Analysis failed:", err);
-    }
-  };
-
-  // 🔥 FETCH DASHBOARD DATA
-  const fetchAllData = async () => {
-    try {
-      const [
-        healthRes,
-        stabilityRes,
-        intelligenceRes,
-        eventsRes
-      ] = await Promise.all([
+      const [healthRes, stabilityRes, overviewRes, eventsRes, analysisRes] = await Promise.all([
         fetch(`${API}/intelligence/test-suite-health`),
         fetch(`${API}/intelligence/build-stability`),
         fetch(`${API}/dashboard/overview`),
         fetch(`${API}/events`),
+        fetch(`${API}/intelligence/analyze`),
       ]);
-
       const health = await healthRes.json();
       const stability = await stabilityRes.json();
-      const intelligence = await intelligenceRes.json();
+      const overview = await overviewRes.json();
       const events = await eventsRes.json();
-
-      setQaData({
-        health: health.data || health,
-        stability: stability.data || stability,
-        intelligence: intelligence.dashboard || intelligence,
-        events: events,
+      const analysis = await analysisRes.json();
+      setQaData((prev) => ({
+        ...prev,
+        health, stability, overview, events, analysis,
         loading: false,
         lastUpdated: new Date().toLocaleTimeString(),
-      });
-
+      }));
     } catch (err) {
       console.error("Data fetch failed:", err);
+      setQaData((prev) => ({ ...prev, loading: false }));
+    }
+  }, []);
+
+  useEffect(() => { fetchAllData(); }, [fetchAllData]);
+
+  const handleRunAnalysis = async () => {
+    try {
+      const res = await fetch(`${API}/intelligence/analyze`);
+      const data = await res.json();
+      setAnalysisReport(data);
+      setQaData((prev) => ({ ...prev, analysis: data }));
+      setShowAnalysis(true);
+      fetchAllData();
+    } catch (err) {
+      console.error("Analysis failed:", err);
+      showToast("Analysis failed. Is the backend running?");
     }
   };
 
-  useEffect(() => {
-    fetchAllData();
-  }, []);
+  const submitBugReport = ({ title, severity, steps }) => {
+    setBugReports((prev) => [
+      { id: Date.now(), title, severity, steps, createdAt: new Date().toLocaleTimeString() },
+      ...prev,
+    ]);
+    setShowBugModal(false);
+    showToast("Bug report saved locally");
+  };
 
   return (
-    <Routes>
-
-      {/* 🟢 DASHBOARD */}
-      <Route path="/" element={
-        <div style={{
-          padding: "30px",
-          background: "#0b1220",
-          minHeight: "100vh",
-          color: "white",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center"
-        }}>
-
-          {/* HEADER */}
-          <h1 style={{ color: "#38bdf8" }}>
-            2Aether QA Intelligence
-          </h1>
-
-          {/* CONTROL PANEL */}
-          <div className="card" style={{
-            marginBottom: "25px",
-            width: "100%",
-            maxWidth: "700px",
-            textAlign: "center"
-          }}>
-            <button onClick={handleRunAnalysis}>
-              Run Analysis
-            </button>
-          </div>
-
-          {/* INTELLIGENCE */}
-          <div style={{
-            width: "100%",
-            maxWidth: "700px",
-            marginBottom: "25px"
-          }}>
-            <IntelligencePanel
-              intelligence={qaData.intelligence}
-              loading={qaData.loading}
-              lastUpdated={qaData.lastUpdated}
-            />
-          </div>
-
-          {/* OTHER PANELS */}
-          <div style={{
-            width: "100%",
-            maxWidth: "700px",
-            display: "flex",
-            flexDirection: "column",
-            gap: "25px"
-          }}>
-            <HealthPanel
-              health={qaData.health}
-              loading={qaData.loading}
-              lastUpdated={qaData.lastUpdated}
-            />
-
-            <StabilityPanel
-              stability={qaData.stability}
-              loading={qaData.loading}
-              lastUpdated={qaData.lastUpdated}
-            />
-
-            <EventsPanel
-              events={qaData.events}
-              loading={qaData.loading}
-              lastUpdated={qaData.lastUpdated}
-            />
-          </div>
-
-          {/* 🔥 MODAL (FIXED) */}
-          {showModal && report && (
-            <div style={{
-              position: "fixed",
-              top: 0,
-              left: 0,
-              width: "100%",
-              height: "100%",
-              background: "rgba(0,0,0,0.6)",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center"
-            }}>
-              <div style={{
-                background: "#1e293b",
-                padding: "30px",
-                borderRadius: "12px",
-                width: "420px",
-                textAlign: "center"
-              }}>
-                <h2>📄 Analysis Report</h2>
-
-                <p><strong>Total Events:</strong> {report.total_events}</p>
-                <p><strong>Issues Detected:</strong> {report.issues_detected}</p>
-
-                <h3>Findings</h3>
-                {report.findings.map((i, idx) => (
-                  <p key={idx}>
-                    {i.severity.toUpperCase()} - {i.issue}
-                  </p>
-                ))}
-
-                <br />
-
-                <button onClick={() => setShowModal(false)}>
-                  Close
-                </button>
-              </div>
-            </div>
-          )}
-
+    <div className="app-shell">
+      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} onRunAnalysis={handleRunAnalysis} />
+      <div className={`main ${menuOpen ? "shifted" : ""}`}>
+        <header className="topbar">
+          <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu"><IconHamburger /></button>
+          <h1 className="topbar-title">2aether</h1>
+          <button className="btn btn-primary" onClick={handleRunAnalysis}>Run Analysis</button>
+          <button className="btn btn-outline" onClick={() => setShowBugModal(true)}>Submit Bug Report</button>
+        </header>
+        <div className="canvas">
+          <Routes>
+            <Route path="/" element={<DashboardPage qaData={qaData} />} />
+            <Route path="/events" element={<EventsPage qaData={qaData} onRefresh={fetchAllData} showToast={showToast} />} />
+            <Route path="/bug-reports" element={<BugReportsPage bugReports={bugReports} onNew={() => setShowBugModal(true)} />} />
+            <Route path="/health" element={<HealthScoresPage qaData={qaData} />} />
+            <Route path="/alerts" element={<AlertsPage bugReports={bugReports} qaData={qaData} />} />
+            <Route path="/settings" element={<SettingsPage qaData={qaData} />} />
+            <Route path="/issue/:id" element={<IssuePage />} />
+          </Routes>
         </div>
-      } />
+      </div>
 
-      {/* 🔵 ISSUE PAGE */}
-      <Route path="/issue/:id" element={<IssuePage />} />
-
-    </Routes>
+      {showAnalysis && <AnalysisModal report={analysisReport} onClose={() => setShowAnalysis(false)} />}
+      {showBugModal && <BugReportModal onClose={() => setShowBugModal(false)} onSubmit={submitBugReport} />}
+      {toast && <div className="toast">{toast}</div>}
+    </div>
   );
 }
 
