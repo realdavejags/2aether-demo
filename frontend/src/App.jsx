@@ -7,6 +7,7 @@ import BugReportModal from "./components/BugReportModal.jsx";
 import { IconHamburger } from "./components/Icons.jsx";
 
 import DashboardPage from "./pages/DashboardPage.jsx";
+import ProjectsPage from "./pages/ProjectsPage.jsx";
 import EventsPage from "./pages/EventsPage.jsx";
 import BugReportsPage from "./pages/BugReportsPage.jsx";
 import HealthScoresPage from "./pages/HealthScoresPage.jsx";
@@ -99,6 +100,7 @@ function App() {
         <div className="canvas">
           <Routes>
             <Route path="/" element={<DashboardPage qaData={qaData} onRunAnalysis={handleRunAnalysis} />} />
+            <Route path="/projects" element={<ProjectsPage showToast={showToast} />} />
             <Route path="/events" element={<EventsPage qaData={qaData} onRefresh={fetchAllData} showToast={showToast} />} />
             <Route path="/bug-reports" element={<BugReportsPage bugReports={bugReports} onNew={() => setShowBugModal(true)} />} />
             <Route path="/health" element={<HealthScoresPage qaData={qaData} />} />

@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import KpiCards from "../components/KpiCards.jsx";
 import SlicerRow, { SLICER_ALL } from "../components/SlicerRow.jsx";
 import { DonutChart, TrendChart, ModuleBars } from "../components/charts.jsx";
@@ -137,6 +138,7 @@ function DashboardPage({ qaData, onRunAnalysis }) {
         </div>
         <div className="slicer-row" style={{ marginTop: 4 }}>
           <button className="btn btn-primary" onClick={runScan}>Run Analysis</button>
+          <Link className="btn btn-outline" to="/projects">Add a project</Link>
         </div>
         <p className="card-note">This canvas stays blank until your first scan. Everything 2aether shows comes from runs on this machine.</p>
       </>
