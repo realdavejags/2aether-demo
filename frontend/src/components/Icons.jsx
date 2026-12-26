@@ -41,3 +41,7 @@ export const IconArrowDown = ({ color = "#94a3b8" }) => (
 export const IconWarn = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
 );
+
+export const IconChat = () => (
+  <svg {...S}><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.5 0-2.9-.3-4.1-.9L3 20l1.2-4.2A8.3 8.3 0 0 1 3 11.5a8.4 8.4 0 0 1 8.5-8.3 8.4 8.4 0 0 1 9.5 8.3z"/></svg>
+);

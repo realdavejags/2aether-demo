@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { IconDashboard, IconProjects, IconBug, IconRun, IconEvents, IconHealth, IconAlerts, IconSettings, IconX } from "./Icons.jsx";
+import { IconDashboard, IconProjects, IconBug, IconRun, IconEvents, IconHealth, IconAlerts, IconSettings, IconX, IconChat } from "./Icons.jsx";
 
 const items = [
   { to: "/", label: "Dashboard", Icon: IconDashboard },
@@ -8,6 +8,7 @@ const items = [
   { to: "/events", label: "Events", Icon: IconEvents },
   { to: "/health", label: "Health Scores", Icon: IconHealth },
   { to: "/alerts", label: "Alerts", Icon: IconAlerts },
+  { to: "/chat", label: "AI Chat", Icon: IconChat },
   { to: "/settings", label: "Settings", Icon: IconSettings },
 ];
 

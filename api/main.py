@@ -12,6 +12,7 @@ from api.routes.event_ingest import router as event_ingest_router
 # Wired Dec 2026: endpoints the frontend calls
 from api.routes.issues_routes import router as issues_router
 from api.routes.health_routes import router as health_router
+from api.routes.chatbot_routes import router as chatbot_router
 
 
 # -----------------------------------------------------
@@ -93,6 +94,7 @@ app.include_router(dashboard_router)
 app.include_router(event_ingest_router)
 app.include_router(issues_router)
 app.include_router(health_router)
+app.include_router(chatbot_router)
 
 
 # SPA catch-all: registered LAST so it never shadows the API

@@ -13,6 +13,7 @@ import BugReportsPage from "./pages/BugReportsPage.jsx";
 import HealthScoresPage from "./pages/HealthScoresPage.jsx";
 import AlertsPage from "./pages/AlertsPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
+import ChatPage from "./pages/ChatPage.jsx";
 import IssuePage from "./pages/IssuePage.jsx";
 
 const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://127.0.0.1:8000" : "");
@@ -105,6 +106,7 @@ function App() {
             <Route path="/bug-reports" element={<BugReportsPage bugReports={bugReports} onNew={() => setShowBugModal(true)} />} />
             <Route path="/health" element={<HealthScoresPage qaData={qaData} />} />
             <Route path="/alerts" element={<AlertsPage bugReports={bugReports} qaData={qaData} />} />
+            <Route path="/chat" element={<ChatPage />} />
             <Route path="/settings" element={<SettingsPage qaData={qaData} />} />
             <Route path="/issue/:id" element={<IssuePage />} />
           </Routes>
